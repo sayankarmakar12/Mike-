@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mike-ai"
+version = "1.0.0"
+description = "Mike — Proprietary personal AI assistant for Windows"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = {text = "Proprietary - Copyright (c) 2026 Sayan. All Rights Reserved."}
+authors = [
+    {name = "Sayan"},
+]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "pydantic>=2.0",
+    "python-multipart>=0.0.9",
+    "psutil>=5.9",
+    "ddgs>=9.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "sounddevice>=0.5",
+    "soundfile>=0.12",
+    "faster-whisper>=1.0",
+    "edge-tts>=7.0",
+    "pystray>=0.19",
+    "pillow>=10.0",
+    "uiautomation>=2.0.20; sys_platform == 'win32'",
+    "playwright>=1.40",
+]
+
+[project.scripts]
+mike = "mike.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/sayankarmakar12/Mike-"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mike"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
