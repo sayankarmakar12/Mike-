@@ -39,6 +39,20 @@ def is_server_up(port: int = DEFAULT_PORT) -> bool:
 def ensure_server(port: int = DEFAULT_PORT) -> subprocess.Popen | None:
     if is_server_up(port):
         return None
+    if getattr(sys, "frozen", False):
+        import uvicorn
+
+        def run_embedded() -> None:
+            from mike.server import app as fastapi_app
+
+            uvicorn.run(fastapi_app, host=DEFAULT_HOST, port=port, log_level="warning")
+
+        threading.Thread(target=run_embedded, daemon=True, name="mike-server").start()
+        for _ in range(40):
+            if is_server_up(port):
+                return None
+            time.sleep(0.5)
+        return None
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
     proc = subprocess.Popen(
         [sys.executable, "-m", "mike", "serve", "--port", str(port)],

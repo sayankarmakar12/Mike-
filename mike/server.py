@@ -6,6 +6,7 @@ Copyright (c) 2026 Sayan. All Rights Reserved.
 from __future__ import annotations
 
 import logging
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +44,8 @@ from mike.tools import (
 from mike.voice import synthesize_wav, transcribe_bytes
 
 logger = logging.getLogger("mike.server")
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+_MEIPASS = getattr(sys, "_MEIPASS", None)
+STATIC_DIR = (Path(_MEIPASS) / "mike" / "static") if _MEIPASS else (Path(__file__).resolve().parent / "static")
 
 
 class ChatRequest(BaseModel):
