@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2a1f" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#2b0709" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0d0305" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd5cf"/>
+      <stop offset="45%" stop-color="#ff3b2e"/>
+      <stop offset="100%" stop-color="#a80e0a"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGlow)" stroke="#ff2a1f" stroke-width="3.5" stroke-opacity="0.85"/>
+  <circle cx="64" cy="64" r="42" stroke="#ff3b2e" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="10 6"/>
+  <circle cx="64" cy="64" r="31" stroke="#ff6b5e" stroke-width="2.5" stroke-opacity="0.7"/>
+  <circle cx="64" cy="64" r="20" fill="url(#coreGlow)"/>
+  <path d="M51 74V54l13 13 13-13v20" stroke="#180305" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="22" r="3" fill="#ff8f87"/>
+  <circle cx="64" cy="106" r="3" fill="#ff8f87"/>
+  <circle cx="22" cy="64" r="3" fill="#ff8f87"/>
+  <circle cx="106" cy="64" r="3" fill="#ff8f87"/>
+</svg>
